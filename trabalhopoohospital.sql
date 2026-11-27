@@ -1,6 +1,9 @@
 CREATE DATABASE Trabalhopoohospital;
 USE Trabalhopoohospital;
 
+
+
+
 -- Primeiro Exame e Receita
 CREATE TABLE Exame (
     id_exame INT PRIMARY KEY AUTO_INCREMENT,
@@ -11,6 +14,7 @@ CREATE TABLE Exame (
 
 CREATE TABLE Receita(
 	id_receita INT PRIMARY KEY AUTO_INCREMENT,
+    nome varchar(100),
 	data_emissao DATE,
 	observacoes_gerais VARCHAR(100)
 );
@@ -22,6 +26,7 @@ CREATE TABLE Medicamento(
     orientacoes VARCHAR(60)
     );
 CREATE TABLE ReceitaMedicamento(
+	id_receitamedicamento INT PRIMARY KEY AUTO_INCREMENT,
 	fk_id_receita INT NOT NULL,
     fk_id_medicamento INT NOT NULL,
     FOREIGN KEY (fk_id_receita)REFERENCES Receita(id_receita),
@@ -69,19 +74,18 @@ CREATE TABLE Internacao (
 );
 
 CREATE TABLE InternacaoProcedimento(
+	id_internacaoprocedimento INT PRIMARY KEY auto_increment,
     fk_id_internacao  INT NOT NULL,
     fk_id_procedimento INT NOT NULL,
     FOREIGN KEY (fk_id_internacao) REFERENCES Internacao(id_internacao),
     FOREIGN KEY (fk_id_procedimento) REFERENCES Procedimento(id_procedimento)
 );
-
 CREATE TABLE Quarto_Leito(
 	id_quarto_leito INT PRIMARY KEY AUTO_INCREMENT,
 	tipo VARCHAR(40),
     capacidade INT,
     numero INT
 );
-
 CREATE TABLE Paciente (
 	id_paciente INT PRIMARY KEY AUTO_INCREMENT,
 	nome VARCHAR(100),
@@ -93,13 +97,11 @@ CREATE TABLE Paciente (
 	tipo VARCHAR(60),
 	Alergia  VARCHAR(20),
 	endereco VARCHAR(60),
-    fk_id_atendimento INT NOT NULL,
-    FOREIGN KEY (fk_id_atendimento) references atendimento(id_atendimento)
+    fk_id_atendimento INT ,
+    FOREIGN KEY (fk_id_atendimento) references atendimento(id_atendimento),
+    fk_id_quarto_leito INT ,
+    FOREIGN KEY (fk_id_quarto_leito) references Quarto_Leito(id_quarto_leito)
 );
-
-ALTER TABLE Paciente ADD fk_id_quarto_leito INT NULL;
-ALTER TABLE Paciente ADD FOREIGN KEY (fk_id_quarto_leito)
-	REFERENCES Quarto_Leito(id_quarto_leito);
 
 CREATE TABLE Setor (
 	id_setor INT PRIMARY KEY AUTO_INCREMENT,
@@ -120,6 +122,7 @@ CREATE TABLE Enfermeiro (
 );
 
 CREATE TABLE Enfermeiro_Setor(
+	id_enfermeirosetor INT PRIMARY KEY auto_increment,
     fk_id_setor INT NOT NULL,
     fk_id_enfermeiro INT NOT NULL,
     FOREIGN KEY (fk_id_setor) REFERENCES Setor(id_setor),
@@ -137,6 +140,7 @@ CREATE TABLE Medico (
 );
 
 CREATE TABLE Medico_Setor(
+	id_medicosetor INT PRIMARY KEY auto_increment,
     fk_id_setor INT NOT NULL,
     fk_id_medico INT NOT NULL,
     FOREIGN KEY (fk_id_setor) REFERENCES Setor(id_setor),
@@ -150,8 +154,11 @@ CREATE TABLE Especialidade(
 );
 
 CREATE TABLE Medico_Especialidade(
+	id_medicoespecialidade INT PRIMARY KEY auto_increment,
     fk_id_especialidade INT NOT NULL,
     fk_id_medico INT NOT NULL,
     FOREIGN KEY (fk_id_especialidade) REFERENCES Especialidade(id_especialidade),
     FOREIGN KEY (fk_id_medico) REFERENCES Medico(id_medico)
 );
+describe MEDICO;
+DESCRIBE Medico_Especialidade;
